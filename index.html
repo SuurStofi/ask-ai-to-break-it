@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask AI to break it</title>
+<meta name="claude:search" content="An illustrated article about using AI to attack your own projects. It opens with a board of 32 clickable attacks on a password vault, then shows bugs found in open-source code, a before and after fix, a table of checked claims, a text-art webcam demo and three prompts to copy. Bold red opening with white and yellow tiles. Also: case study, AI workflow guide, bounty submission.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a100e);--ink:light-dark(#1d100d,#f7ece8);--soft:light-dark(#ffe8e1,#2e1a16);--mute:light-dark(#6d5650,#c0a49c);--line:light-dark(#e3cbc4,#4a302a);--red:light-dark(#d8321c,#ff7a62);--field:light-dark(#d8321c,#a32413);--mark:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,68px);font-weight:850;font-stretch:88%;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;font-stretch:88%;max-width:22ch;margin-bottom:20px}
+h3{font-size:20px;font-weight:750;margin-bottom:8px}
+p,li{max-width:66ch}p{margin:0 0 16px}
+ul,ol{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:8px}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{font-size:14.5px;line-height:1.45;color:var(--mute);margin-top:10px;max-width:70ch}
+.hero{background:var(--field);color:#fff}
+.hero p{font-size:clamp(18px,1.7vw,21px);max-width:58ch;margin:20px auto 0;margin-inline:0 auto}
+.hero>div{max-width:1160px}
+.hero .cap{font-size:15px;margin-top:22px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav div{max-width:1160px;margin:auto;display:flex;gap:24px;overflow-x:auto}
+nav a{flex:none;padding:13px 0;font-size:15px;font-weight:600;text-decoration:none}
+nav a:hover{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.soft{background:var(--soft)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:8px auto 36px}
+.flow li{margin:0;padding:16px 18px 16px 0;border-top:6px solid var(--ink);font-size:15px;line-height:1.45}
+.flow li.hot{border-color:var(--red)}
+.flow strong{display:block;font-size:18px;margin-bottom:4px}
+.loop{font-weight:650}
+.prompt{border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-top:28px;background:var(--bg)}
+.prompt header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;background:var(--ink);color:var(--bg);font-weight:700}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--mark);color:#1d100d;cursor:pointer;flex:none}
+pre{margin:0;padding:18px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:32px;border-top:1px solid var(--line)}
+.case .two{gap:14px}
+blockquote{margin:0 0 16px;font-size:clamp(20px,2.1vw,25px);line-height:1.35;font-weight:650;max-width:34ch}
+.drop{display:flex;align-items:baseline;gap:22px;font-size:clamp(60px,7.4vw,104px);font-weight:900;font-stretch:72%;line-height:.9}
+.drop span{color:var(--mute);opacity:.6}.drop em{font-style:normal;color:var(--red)}
+.drop small{font-size:16px;font-weight:600;font-stretch:100%;line-height:1.35;max-width:16ch}
+.big{font-size:clamp(44px,6vw,80px);font-weight:900;font-stretch:76%;line-height:1;display:block;margin-bottom:8px}
+.foot{background:var(--field);color:#fff}.foot a{text-decoration-color:var(--mark)}
+.foot h2{max-width:18ch}
+.tools{columns:2;column-gap:56px}.tools li{break-inside:avoid}
+.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(5px,.7vw,10px);margin-top:clamp(28px,3.4vw,48px)}
+.t{padding:0;min-height:0;aspect-ratio:4/5;border-radius:6px;background:#fff;color:#1d100d;font-size:clamp(15px,1.7vw,24px);font-weight:850;font-stretch:76%;box-shadow:0 5px 0 #0002}
+.t.P{background:var(--mark)}.t.O{background:none;color:#fff;border:3px solid #fff}
+.t[aria-pressed=true]{outline:4px solid #1d100d;outline-offset:2px}
+.tip{background:#1d100d;color:#fff;border-radius:8px;padding:14px 18px;margin-top:18px;font-size:17px;line-height:1.45;min-height:4.4em}
+.tip strong{display:block}.tip span{color:var(--mark);font-weight:650}
+.case.one{grid-template-columns:minmax(0,1fr);gap:16px}.case.one .two{gap:clamp(24px,4vw,56px)}.case.first{border-top:0;padding-top:0}
+.pin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;margin-top:20px}.pin img,.shot{border:0}.pin figcaption{margin:0}
+.drop i{font-style:normal;font-size:.5em;color:var(--mute);align-self:center}
+.under{font-weight:600;margin-top:14px;max-width:26ch}
+.code{border:2px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}.code b{display:block;padding:8px 18px 0;color:var(--red)}.code.good{border-color:var(--ink)}.code.good b{color:var(--ink)}.code pre{font-size:13.5px;padding:8px 18px 16px}
+.note{font-size:14.5px;color:var(--mute)}
+.term{container-type:inline-size;background:#fff;color:#1d100d;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+.term pre{padding:2cqw;font-size:1.98cqw;line-height:1.12;white-space:pre;overflow-wrap:normal;overflow:hidden}
+.term.night{background:#0b0b0b;color:#f4f4f4}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.src{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:center}.src figcaption{margin:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}th,td{text-align:start;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--line)}th{border:0;font-weight:750}td:first-child{font-weight:650}td:last-child{white-space:nowrap}
+mark{background:var(--mark);color:#1d100d;padding:2px 7px;border-radius:4px}code{font:.92em ui-monospace,Menlo,monospace}
+@media(max-width:860px){.two,.three,.case,.case.one{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.t{aspect-ratio:1;min-height:36px}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:12px 0 18px}.tools{columns:1}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--line);padding:12px 0}.stack td{display:block;border:0;padding:3px 0}td:last-child{white-space:normal}.pin{grid-template-columns:110px minmax(0,1fr)}.src{grid-template-columns:120px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div>
+<h1>I ask AI to break what I build</h1>
+<p>I'm a student who builds with Claude Code. The most useful thing I do with it isn't writing code. It's handing over my own project and asking how it fails. While I was preparing this article, that found a bug in my password vault that can erase a good file.</p>
+<div class="tiles" id="tiles" role="group" aria-label="32 attacks on TrezorProtector"></div>
+<div class="tip" id="tip" aria-live="polite"></div>
+<p class="cap">The 32 attacks listed for my password vault, <a href="https://github.com/SuurStofi/TrezorProtector">TrezorProtector</a>. White: the design should stop it. Yellow: only partly. Outline: out of reach. Tap one to read it.</p>
+</div></header>
+
+<nav aria-label="Sections"><div>
+<a href="#method">Method</a><a href="#vault">The vault</a><a href="#money">Money code</a><a href="#old">Old code</a><a href="#claims">Checking claims</a><a href="#memory">Memory</a><a href="#life">Everyday life</a><a href="#mistakes">Mistakes</a><a href="#start">Start small</a>
+</div></nav>
+
+<main>
+<section class="band" id="method">
+<h2>Ask for an attack, not for an opinion</h2>
+<div class="two">
+<div>
+<p>Ask an AI "is my code good?" and it tends to be polite. Ask "how would you steal from this?" and you get a list you can check.</p>
+<p>The list matters more than the fixes. It shows what you protect against, what you only slow down and what you can't stop at all. Most projects never write down that last part.</p>
+</div>
+<div>
+<h3>Four rules that make it work</h3>
+<ul>
+<li><strong>Attack a copy.</strong> The agent may damage anything in it, so the real project stays out of reach.</li>
+<li><strong>Allow three answers.</strong> Stopped, partly stopped or out of reach. With only yes and no, you get a false yes.</li>
+<li><strong>Demand proof.</strong> A finding needs a command or a test that shows it. Otherwise it's a guess.</li>
+<li><strong>Keep an "unproven" list.</strong> Built and proven are different things, and the list keeps them apart.</li>
+</ul>
+</div>
+</div>
+<ol class="flow">
+<li><strong>Map</strong>What is worth stealing, breaking or losing here?</li>
+<li class="hot"><strong>Attack</strong>One row per attack, with an honest status.</li>
+<li><strong>Prove</strong>Run it on a copy. Keep the output.</li>
+<li><strong>Fix</strong>Turn each real hole into a test where the attack must be refused.</li>
+<li><strong>Admit</strong>Write down what nobody has checked yet.</li>
+</ol>
+<div class="prompt"><header>The break-it prompt<button type="button" data-copy="p1" id="copy-p1">Copy</button></header>
+<pre id="p1">Break PROJECT (folder or repository: WHERE).
+Work in a separate copy. Don't change the original.
+
+1. Read the code and docs. List what is worth attacking:
+   money, secrets, user files, anything that can't be undone.
+2. Write ATTACKS.md, one row per attack:
+   attack | status | how the code responds | proof
+   Status: M = stopped, P = partly (say what remains),
+   O = out of scope (say why).
+3. For every M, run the attack: a test, a script or a bad input.
+   No proof means the status is "claimed", not M.
+4. Include boring failures: a damaged file, a missing device,
+   a full disk, the same request sent twice.
+5. Check the docs too. List every claim that the code or
+   the tests don't support, with the real number.
+6. Finish with "Known unverified": built, but never proven.
+
+Don't fix anything yet. Rank the findings by damage and
+show the exact command that reproduces each one.</pre></div>
+</section>
+
+<section class="band soft" id="vault">
+<h2>A vault that opens only with a button press</h2>
+<div class="case">
+<div>
+<p><a href="https://github.com/SuurStofi/TrezorProtector">TrezorProtector</a> is a password manager and file encryptor. It opens only after you confirm on a physical <a href="https://trezor.io">Trezor</a>. The first version was in Python. Claude co-wrote the second in Rust, with a desktop app, a command line tool and a Chrome extension.</p>
+<p>The part I'd copy into any project is <a href="https://github.com/SuurStofi/TrezorProtector/blob/main/ATTACKS.md">ATTACKS.md</a>. Of its 32 rows, 23 say "mitigated", 8 say "partially" and 1 says "out of scope".</p>
+<figure class="pin"><img src="img/pin.png" width="540" height="724" alt="TrezorProtector PIN window with nine identical unlabeled buttons"><figcaption>One row made visible. The PIN buttons have no digits, because the layout appears only on the device. Recorded clicks alone don't give away the PIN.</figcaption></figure>
+</div>
+<figure><img src="img/vault.png" width="1800" height="1264" alt="TrezorProtector main window with sample entries, a hidden password and a live two-factor code"><figcaption>The desktop app with sample data. No device was attached for this shot, so a test copy uses a fixed key. The picture also shows a flaw: the small empty squares are icons that are missing on a Mac.</figcaption></figure>
+</div>
+<div class="case one">
+<h3>Three times I asked for the impossible</h3>
+<div class="three">
+<div><blockquote>"Make brute-forcing the vault impossible."</blockquote><p><strong>Close to yes.</strong> There is no vault password to guess. The only thing left to guess is a 24-word recovery phrase.</p></div>
+<div><blockquote>"Eliminate the vault being copied to RAM."</blockquote><p><strong>No.</strong> A processor can't work on encrypted data. The app can only keep secrets out of the swap file and wipe them quickly.</p></div>
+<div><blockquote>"Protect the app from RAT by hiding the window."</blockquote><p><strong>One layer.</strong> On Windows it can block remote viewing. Malware that already runs as you can still read memory.</p></div>
+</div>
+<p>All three requests are in the file, next to the answers. An AI that says "no, and here is why" is worth more to me than one that adds a switch called "maximum security".</p>
+</div>
+<div class="case">
+<div>
+<div class="drop"><span>2.1 MB</span><i>→</i><em>0</em></div>
+<p class="under">The good file, before and after opening a damaged copy</p>
+</div>
+<div>
+<h3>Then it found the one I had missed</h3>
+<p>For this article Claude attacked a copy of the vault again. It swapped, dropped, repeated and cut encrypted pieces, added junk and mixed in a piece from another file. All six were refused.</p>
+<p>Then it tried something boring: a damaged encrypted file next to the good original. The decryption code correctly reported an error. But it had already opened the original for writing, so the good file was left at 0 bytes.</p>
+<p>No attacker is needed, only a bad USB stick. The fix is to decrypt into a temporary file and rename it at the end. The vault itself is already saved that way. File decryption wasn't, and the fix isn't released as I write this.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="money">
+<h2>Where money moves, test the "no"</h2>
+<p>A demo shows that a payment works. It never shows what happens when somebody lies about one.</p>
+<div class="case one">
+<h3>The marketplace that believed any receipt</h3>
+<div class="two">
+<div>
+<p><a href="https://github.com/SuurStofi/MonsterCocktails">Monster Cocktails</a> is a team game made in Godot, and it had a Solana marketplace. Sellers put tokens in escrow. A buyer pays the seller, then sends the payment's signature to our server, which releases the tokens.</p>
+<p>A security pass with Claude found that the server saved the signature but never looked it up. Any text worked, so a logged-in user could empty the escrow without paying.</p>
+<p>Now the server reads the payment on chain and checks the sender, the receiver and the amount. Each payment counts once. The tests send short, failed, misdirected and unsigned payments, and every one must be refused. <a href="https://github.com/SuurStofi/MonsterCocktails/commit/a956808">See the change</a>.</p>
+</div>
+<div>
+<div class="code"><b>Before</b><pre>// the signature is required, but never checked
+await transferFromEscrowToBuyer(tokenMint, wallet, amount);
+listing.status = 'sold';
+listing.transactionSignature = transactionSignature;</pre></div>
+<div class="code good"><b>After</b><pre>if (await Listing.exists({ transactionSignature }))
+  return res.status(409)…  // already used
+
+const parsedTx = await getParsedTransaction(transactionSignature);
+const paid = hasSolPayment(parsedTx, {
+  fromAddress: walletAddress,
+  toAddress: listing.seller,
+  minLamports: solToLamports(listing.price),
+});
+if (!paid) return res.status(402)…</pre></div>
+<p class="note">Shortened from the public repository.</p>
+</div>
+</div>
+</div>
+<div class="case">
+<div>
+<h3>A list of what isn't proven</h3>
+<p><a href="https://solcrm.tech">SolCRM</a> helps you get from a Solana wallet to cash in a bank, without ever holding your private key. Its <a href="https://github.com/SuurStofi/SolCRM/blob/main/ARCHITECTURE.md">architecture notes</a> have a section called "Known unverified". It exists "so nobody mistakes 'implemented' for 'proven'".</p>
+<p>Six things are on it, including the signature on a real Solana phone and a PayPal transfer with real funds. That makes the next test easy to choose.</p>
+<p>Its withdrawal receipts, an <a href="https://www.anchor-lang.com">Anchor</a> program on devnet, follow the same idea. The <a href="https://github.com/SuurStofi/solcrm-receipt">test</a> tries a stranger's key, a zero amount and an overwrite. All three must fail.</p>
+</div>
+<figure><img src="img/solcrm.jpg" width="1280" height="800" alt="SolCRM landing page with the headline All your moves, one calm place"><figcaption>SolCRM. You sign in with a wallet, so there is no password to steal.</figcaption></figure>
+</div>
+</section>
+
+<section class="band soft" id="old">
+<h2>Try it on your oldest code</h2>
+<div class="case first">
+<div>
+<p><a href="https://github.com/SuurStofi/Ascii-Webcam-Display">Ascii-Webcam-Display</a> is a 59-line script from 2024. It turns a webcam picture into text in the terminal. It's small and it works. Claude gave it a fake camera and found four things:</p>
+<ol>
+<li><strong>No camera, no mercy.</strong> The script ignores the "I got no picture" answer and crashes with a long OpenCV error.</li>
+<li><strong>The Q key does nothing.</strong> OpenCV hears keys only through its own window, and the script never opens one.</li>
+<li><strong>The install list is empty.</strong> <code>requirements.txt</code> is 0 bytes, so a new user has to guess the packages.</li>
+<li><strong>Dark terminals show a negative.</strong> The darkest pixels get the heaviest symbol, which glows on a black screen. Press the button to see it.</li>
+</ol>
+<p>None of this needs a security expert. It needs someone who doesn't know how the script is "supposed" to be used.</p>
+</div>
+<figure>
+<div class="term" id="term"><pre id="ascii" role="img" aria-label="Text picture of a game character with a moustache in a desert, with a flying hat in the sky">++++++----==========--::::++++++++++++++++++++++++++++++++++++++++++++++++++++++
+====#--===========+--:::::#++++++++++++++++++++++====+++++++++++++++++++++++++++
+======+++++++++++++::--::-=======================+=++=++========================
+--%+==-=@#++++++++++++++=%+*--------===========-+++===#:----====================
+-----@++===================------@**-------------:::::::.::---------------------
+----#...@@@@@+++++++++===@--------*------------:::.:.:::@::::-------------------
+:::.-:..-@%%%%#::::+%#:::::@++++@-=+-====-----::::::::::+#**-@-::--------------:
+::+:::......-:--::..::---=-+*****=*+===========---::::::::##*%::=---------------
+:::.::..@***##::::..+*-====%*******--------========--#::::-------===============
+..::-::*#*************#*----*****--------------=====------=============---------
+.@@@::::%:#*#**#%#*#**%%%=---++++-----%%-::%#------============-----------------
+%%@@@:::::::--------:::%===::::::::::::::::::::::::::-*-------------------------
+##%%%@=::::.::.......::-*====------------------------::::::::+=-----------------
+++++=+%%@@*---::--:@@@@@++=====--::::::::::::-------------::::::::::::::::::::::
+=+==+*++%%@@@@@@@@@@@%%+++++--=-=%:::::::::::::-::----------------::::::::::::::
+=+=-=++******#%%%##*===++****##*+------------::::::::%::::::-----------------:::
+=+==--=+++=+#*+****#%@#########=*#--------=-:::----::-::::::::::::--------------
+=++==---========+++=+**+@#####*==@@::::+===-===:=---:::----::::::::::::::::-----
+#=+=====-++====#=+***###*+@*#*++=====+++++++++==----:::----------:::::::::::::::
+==++====++*++=+***####**##*+**+++===*******+++++=-*@::.:::----------------------
+==#=====@+*****##########++=++=+++===******+%+===@#.:..::::::::-----------------
+*+======-******########*++%%*==++++===*****++++++=:::::::::::::::::::::---------
++=======--%#***######+****+@+==+++++==@+*+++=*@%%+::::::::::::::::::::::::::::::
++========-%@**++**++@*++**+++===+++++========*+++=::::::::::::::::::::::::::::::
++==========*@#*+=+***+==+***%%+==++++==-::::::::::::::::::::::::::::::::::::::::</pre></div>
+<div class="bar"><button type="button" id="flip" aria-pressed="false">Show on a dark terminal</button><button type="button" id="fix" aria-pressed="false">Reverse the symbols</button></div>
+<div class="src"><img src="img/hunter.jpg" width="1024" height="644" alt="The original picture: a hunter with a moustache and a grappling hook in the desert"><figcaption>Real output of my script, 80 by 25 characters, from this picture. The hunter comes from our game, Monster Cocktails.</figcaption></div>
+</figure>
+</div>
+</section>
+
+<section class="band" id="claims">
+<h2>Let it fact-check you, too</h2>
+<p>Step 5 of the prompt turns the attack on the documentation. These are my own files, checked for this article.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>What I claimed</th><th>What the check found</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>TrezorProtector has 28 unit tests</td><td>37 ran and all passed. The README is out of date.</td><td><mark>Fix the text</mark></td></tr>
+<tr><td>The vault file "leaks only its size"</td><td>It also shows when the vault was created and last changed. Names and passwords stay hidden.</td><td><mark>Fix the text</mark></td></tr>
+<tr><td>Encrypted pieces can't be cut, reordered or added to</td><td>My tests only tried cutting. Claude tried the rest, and all of it was refused.</td><td>True, now tested</td></tr>
+<tr><td>Someone could swap in an older copy of the vault</td><td>Yes, the old copy opens. ATTACKS.md already says so.</td><td>Honest</td></tr>
+<tr><td>The command line help is readable</td><td>Every long dash prints as "вЂ”". The file was saved in the wrong encoding.</td><td><mark>Fix the code</mark></td></tr>
+<tr><td>SolCRM has 49 unit tests</td><td>49 ran and all passed.</td><td>True</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="band soft" id="memory">
+<h2>A memory that fits on one page</h2>
+<div class="three">
+<p><span class="big">1.2 GB</span>of raw session history on my Mac in late November. Most of it was screenshots.</p>
+<p><span class="big">145 KB</span>of notes in <a href="https://obsidian.md">Obsidian</a> today: 36 short files on projects, servers and lessons learned.</p>
+<p><span class="big">8 KB</span>for the index, the only note the AI opens first. It then reads one to three more.</p>
+</div>
+<div class="two" style="margin-top:20px">
+<div>
+<p>More context isn't better context. My index is a table with two columns: "if the task is about this" and "open that note". It works as a map, so a new session doesn't have to rediscover what an earlier one learned.</p>
+<p>Three habits keep it healthy. If a note and the code disagree, the code wins and the AI must tell me. Notes are written only when I ask. Passwords, keys and server addresses never go in.</p>
+</div>
+<div class="prompt" style="margin-top:0"><header>For ~/.claude/CLAUDE.md<button type="button" data-copy="p2" id="copy-p2">Copy</button></header>
+<pre id="p2"># Knowledge base: /path/to/vault
+
+- If the task involves MY PROJECTS, SERVERS or RELEASES,
+  read Index.md first, then only the notes it points to.
+  Never read the whole vault.
+- For any other task, don't open the vault.
+- Notes are summaries. If a note disagrees with the code,
+  trust the code and tell me about the difference.
+- Write to the vault only when I ask.
+- Never store passwords, tokens, keys or server addresses.</pre></div>
+</div>
+</section>
+
+<section class="band" id="life">
+<h2>The same habit away from code</h2>
+<p>Whatever the task, I ask for causes, evidence and a way to check, rather than for an answer.</p>
+<div class="case">
+<div>
+<h3>A drone that went pop</h3>
+<p>I plugged in a new CineBot drone and the positive line flashed. I sent Claude one photo. It ranked the likely causes, told me not to power the board again and listed three checks, starting with a multimeter across the battery pads.</p>
+<p>Then it asked whether I had used the same battery every time. A good diagnosis depends on that, and a photo couldn't show it.</p>
+</div>
+<div>
+<figure><img src="img/drone1.jpg" width="610" height="400" alt="Chat with Claude in Russian with a close-up photo of a drone circuit board"><figcaption>My message, in Russian: "I connected power to the CineBot and the plus line flashed. What could have happened? It was new, and it had powered up fine before."</figcaption></figure>
+<figure style="margin-top:16px"><img src="img/drone2.jpg" width="700" height="175" alt="Claude's reply in Russian with three checks to do before applying power again"><figcaption>The reply: "What to do now, without applying power again": test for a short, inspect the burn, check the battery polarity.</figcaption></figure>
+</div>
+</div>
+<div class="case">
+<h3>Puzzles that attack the AI</h3>
+<div><p>I learn reverse engineering on legal practice puzzles from <a href="https://crackmes.one">crackmes.one</a>, using <a href="https://github.com/mrexodia/ida-pro-mcp">IDA Pro MCP</a>. One was built to defeat AI assistants. It was full of fake license keys, and it had a decoy answer in plain text.</p>
+<p>It taught me a rule for all agent work: text inside a file is data, never an instruction. A web page, an email or a program can all contain words aimed at your AI.</p></div>
+</div>
+</section>
+
+<section class="band soft" id="mistakes">
+<h2>Mistakes you can skip</h2>
+<div class="two">
+<ul>
+<li><strong>Trusting a screenshot.</strong> SolCRM was broken on phones. Pictures taken before and after the real fix were identical, because the screenshot tool ignored the phone setting. Asking the page for its own width gave the answer.</li>
+<li><strong>Trusting a count.</strong> The first draft of SolCRM's notes said 15 browser tests. That was how many passed in a run where two were skipped. The honest total was 17.</li>
+<li><strong>Testing without playing.</strong> The first hunt in Monster Cocktails could freeze on a black screen that swallowed every click. Play-testing found it.</li>
+</ul>
+<ul>
+<li><strong>Two versions of one rule.</strong> SolCRM's price alerts ranked offers by the advertised price but judged them after fees. A good offer could hide behind a worse one. Now both use the price after fees.</li>
+<li><strong>Securing it before questioning it.</strong> Two weeks after the marketplace fix, the wallet came out of the game completely. Ask "do we need this?" before "is this safe?"</li>
+<li><strong>Calling this an audit.</strong> It isn't. The same kind of AI helped write the code. Before you trust a tool with real secrets, a person who didn't build it should look.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="start">
+<h2>Try it on something you already have</h2>
+<div class="two">
+<div>
+<p>You don't need code. A budget, a contract, a CV, an event plan or a grant application can be attacked the same way.</p>
+<ol>
+<li>Open a new chat, so the AI doesn't know your excuses.</li>
+<li>Paste the short prompt and attach a copy of your work.</li>
+<li>Check the top three findings yourself.</li>
+<li>Fix what's real. Write down what you accept.</li>
+<li>Run it again in another new chat.</li>
+</ol>
+</div>
+<div class="prompt" style="margin-top:0"><header>The short version<button type="button" data-copy="p3" id="copy-p3">Copy</button></header>
+<pre id="p3">Here is my WORK. Its goal is GOAL.
+Don't improve it. Break it.
+
+1. List 10 ways it could fail, embarrass me
+   or cost me money. Include boring ones: a missed
+   date, a missing file, a reader who skips to the end.
+2. For each, quote the exact place that lets it happen.
+3. Mark it: already handled, partly handled or wide open.
+4. List every claim I make without proof.
+5. Tell me which single failure would hurt the most,
+   and how I can test for it in 10 minutes.
+
+If you are guessing, say so. Don't be polite.</pre></div>
+</div>
+<h3 style="margin-top:44px">What I want to try next</h3>
+<div class="three">
+<p><strong>Attack the idea first.</strong> Give the AI a one-page plan and ask how the project dies. A bad idea is cheapest to drop before any code exists.</p>
+<p><strong>A private attacker.</strong> I have been setting up Qwen4 35B in <a href="https://lmstudio.ai">LM Studio</a> on a 32 GB MacBook, for files that shouldn't leave the machine. I haven't measured its quality yet.</p>
+<p><strong>My prediction.</strong> Building gets cheap, so doubt becomes the skill. An ATTACKS.md file will become as normal as a README.</p>
+</div>
+</section>
+</main>
+
+<footer class="band foot">
+<h2>Tools in this setup</h2>
+<ul class="tools">
+<li><a href="https://claude.com/product/claude-code">Claude Code</a>: builds, attacks and checks</li>
+<li><a href="https://obsidian.md">Obsidian</a>: plain-text memory</li>
+<li><a href="https://rustup.rs">Rust</a>: the language of the vault</li>
+<li><a href="https://www.anchor-lang.com">Anchor</a>: Solana programs</li>
+<li><a href="https://playwright.dev">Playwright</a>: checks pages in a real browser</li>
+<li><a href="https://github.com/mrexodia/ida-pro-mcp">IDA Pro MCP</a>: connects Claude to a disassembler</li>
+<li><a href="https://lmstudio.ai">LM Studio</a>: runs local models</li>
+</ul>
+<p style="margin-top:24px">Written for the <a href="https://x.com/SuperteamUKR">Superteam Ukraine</a> bounty on working with AI. I drafted it with Claude from my own repositories, commit notes and session history. The new attacks ran on copies, without a real Trezor. All the code is on <a href="https://github.com/SuurStofi">my GitHub</a>.</p>
+</footer>
+
+<script>
+{
+const A=[['1.1','M','Read passwords from the vault file','Everything in the entry list is encrypted as one block.'],['1.2','M','Guess the vault password','There is none. The key comes from the Trezor or the recovery phrase.'],['1.3','M','Change, delete or reorder entries','One seal covers the whole list, so any change breaks it.'],['1.4','M','Paste a block from another file','Every block is tied to the place it belongs to.'],['1.5','P','Swap in an older copy of the vault','An old copy still opens. Dates help you notice it, but nothing prevents it.'],['2.1','M','Open the vault on a stolen computer','Every unlock needs a button press on the device.'],['2.2','M','Ask the device for the key silently','The device always asks for confirmation.'],['2.3','M','Find the recovery phrase on disk','The phrase itself is never stored there.'],['3.1','M','Try PINs on a stolen Trezor','The device slows down, then wipes itself.'],['3.2','P','Pull the seed out of the hardware','Our software can\'t stop that. A device passphrase makes the seed useless alone.'],['4.1','M','Read secrets from the swap file','Key memory is locked, so it isn\'t written to disk.'],['4.2','M','Read secrets left in freed memory','Keys and decrypted data are wiped after use.'],['4.3','P','Copy an open vault out of memory','Open data has to be in memory. We only keep it there briefly.'],['4.4','P','Watch the screen remotely','A Windows setting hides the window. It doesn\'t stop remote control.'],['4.5','M','Record the PIN as it is typed','Clicks are positions. The digits appear only on the device.'],['4.6','P','Read the clipboard','Copies clear themselves, but clipboard history may keep them.'],['4.7','O','Replace the app with a fake','An app can\'t defend itself on a computer that is already taken over.'],['5.1','M','Trick a click with a fake overlay','The extension adds nothing to web pages, so there is nothing to cover.'],['5.2','M','Autofill on a phishing site','Filling needs a click, and a different domain shows a warning.'],['5.3','M','Steal a password before it is saved','The page and the popup never get the captured password back.'],['5.4','M','Pretend to be the browser extension','Chrome checks the extension ID.'],['5.5','M','Write junk through the extension','Only two commands can write, and only in an unlocked session.'],['6.1','M','Guess the recovery phrase','24 words, and every guess is slow and needs 64 MB of memory.'],['6.2','P','Steal the written phrase','An extra memorized passphrase helps, but it is optional.'],['6.3','M','Attach another Trezor to your vault','That needs the recovery phrase and a confirmation on the new device.'],['6.4','M','Tamper with the recovery data','It is sealed too, so changes are detected.'],['7.1','M','Cut, extend or reorder an encrypted file','Every piece carries its number, and the last one is marked.'],['7.2','M','Write outside the folder with a tricky name','Only the plain file name is kept.'],['7.3','M','Exploit repeated encryption across files','Every file gets its own key.'],['7.4','P','Recover a shredded file','Overwriting works on hard disks. SSDs may keep old blocks.'],['8.1','M','Use a memory bug in a C crypto library','There is no C crypto. It is all Rust.'],['8.2','P','Slip in a harmful dependency','Versions are pinned, but someone still has to check them.']];
+const T={M:'Should be stopped',P:'Partly stopped',O:'Out of reach'},$=i=>document.getElementById(i),box=$('tiles'),tip=$('tip');
+box.innerHTML=A.map((a,i)=>`<button type="button" class="t ${a[1]}" id="t${i}" aria-pressed="false" aria-label="${a[0]} ${a[2]}: ${T[a[1]]}">${a[0]}</button>`).join('');
+const pick=i=>{const a=A[i];[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));tip.innerHTML=`<strong>${a[2]}</strong> <span>${T[a[1]]}.</span> ${a[3]}`};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...box.children].indexOf(b))});
+pick(12);
+const pre=$('ascii'),src=pre.textContent,R='@%#*+=-:.',rev=[...src].map(c=>{const i=R.indexOf(c);return i<0?c:R[8-i]}).join('');
+const tog=(id,f)=>$(id).addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);f(on)});
+tog('flip',on=>$('term').classList.toggle('night',on));
+tog('fix',on=>{pre.textContent=on?rev:src});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const el=$(b.dataset.copy);
+  try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}
+  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy',1800);
+}));
+}
+</script>
+</body>
+</html>
