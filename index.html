@@ -166,7 +166,7 @@ show the exact command that reproduces each one.</pre></div>
 <h3>Then it found the one I had missed</h3>
 <p>For this article Claude attacked a copy of the vault again. It swapped, dropped, repeated and cut encrypted pieces, added junk and mixed in a piece from another file. All six were refused.</p>
 <p>Then it tried something boring: a damaged encrypted file next to the good original. The decryption code correctly reported an error. But it had already opened the original for writing, so the good file was left at 0 bytes.</p>
-<p>No attacker is needed, only a bad USB stick. The fix is to decrypt into a temporary file and rename it at the end. The vault itself is already saved that way. File decryption wasn't, and the fix isn't released as I write this.</p>
+<p>No attacker is needed, only a bad USB stick. The fix is to decrypt into a temporary file and rename it at the end. The vault itself is already saved that way. File decryption wasn't. Now it is: <a href="https://github.com/SuurStofi/TrezorProtector/pull/1">the fix</a> came out in <a href="https://github.com/SuurStofi/TrezorProtector/releases/tag/v2.2.1">v2.2.1</a>.</p>
 </div>
 </div>
 </section>
@@ -261,7 +261,7 @@ if (!paid) return res.status(402)…</pre></div>
 <h2>Let it fact-check you, too</h2>
 <p>Step 5 of the prompt turns the attack on the documentation. These are my own files, checked for this article.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What I claimed</th><th>What the check found</th><th>Verdict</th></tr></thead><tbody>
-<tr><td>TrezorProtector has 28 unit tests</td><td>37 ran and all passed. The README is out of date.</td><td><mark>Fix the text</mark></td></tr>
+<tr><td>TrezorProtector has 28 unit tests</td><td>37 ran and all passed, so the README was out of date. With the tests added for the file bug, it's 44 now, and the README says so.</td><td>Fixed</td></tr>
 <tr><td>The vault file "leaks only its size"</td><td>It also shows when the vault was created and last changed. Names and passwords stay hidden.</td><td><mark>Fix the text</mark></td></tr>
 <tr><td>Encrypted pieces can't be cut, reordered or added to</td><td>My tests only tried cutting. Claude tried the rest, and all of it was refused.</td><td>True, now tested</td></tr>
 <tr><td>Someone could swap in an older copy of the vault</td><td>Yes, the old copy opens. ATTACKS.md already says so.</td><td>Honest</td></tr>
